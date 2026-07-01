@@ -1,0 +1,377 @@
+/* ==========================================
+   KANBAN BOARD
+========================================== */
+
+.board{
+
+    width:85%;
+
+    margin:40px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    align-items:flex-start;
+
+}
+
+
+/* ==========================================
+   COLUMN
+========================================== */
+
+.column{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    border-radius:20px;
+
+    min-height:650px;
+
+    padding:20px;
+
+    transition:.3s;
+
+}
+
+.column:hover{
+
+    border-color:#8b5cf6;
+
+}
+
+
+/* ==========================================
+   COLUMN HEADER
+========================================== */
+
+.column-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    padding-bottom:15px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.column-header h2{
+
+    font-size:22px;
+
+}
+
+.column-header span{
+
+    width:35px;
+
+    height:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    background:#8b5cf6;
+
+    color:white;
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================
+   TASK LIST
+========================================== */
+
+.task-list{
+
+    min-height:500px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+/* ==========================================
+   TASK CARD
+========================================== */
+
+.task{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:18px;
+
+    padding:18px;
+
+    cursor:grab;
+
+    transition:.35s;
+
+    animation:fadeIn .35s ease;
+
+}
+
+.task:hover{
+
+    transform:translateY(-5px);
+
+    border-color:#8b5cf6;
+
+    box-shadow:0 15px 25px rgba(0,0,0,.25);
+
+}
+
+.task:active{
+
+    cursor:grabbing;
+
+}
+
+
+/* ==========================================
+   TASK TITLE
+========================================== */
+
+.task h3{
+
+    font-size:18px;
+
+    margin-bottom:10px;
+
+}
+
+
+/* ==========================================
+   TASK DESCRIPTION
+========================================== */
+
+.task p{
+
+    color:#cbd5e1;
+
+    line-height:1.6;
+
+    margin-bottom:18px;
+
+}
+
+
+/* ==========================================
+   TASK FOOTER
+========================================== */
+
+.task-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:15px;
+
+}
+
+
+/* ==========================================
+   PRIORITY BADGES
+========================================== */
+
+.priority{
+
+    padding:6px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.priority.high{
+
+    background:#ef4444;
+
+    color:white;
+
+}
+
+.priority.medium{
+
+    background:#f59e0b;
+
+    color:white;
+
+}
+
+.priority.low{
+
+    background:#22c55e;
+
+    color:white;
+
+}
+
+
+/* ==========================================
+   DATE
+========================================== */
+
+.task-date{
+
+    font-size:13px;
+
+    color:#94a3b8;
+
+}
+
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.task-actions{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.task-actions button{
+
+    flex:1;
+
+    border:none;
+
+    padding:10px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:white;
+
+    transition:.3s;
+
+    font-size:15px;
+
+}
+
+.edit-btn{
+
+    background:#3b82f6;
+
+}
+
+.delete-btn{
+
+    background:#ef4444;
+
+}
+
+.task-actions button:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+/* ==========================================
+   DRAG EFFECT
+========================================== */
+
+.dragging{
+
+    opacity:.5;
+
+    transform:rotate(3deg);
+
+}
+
+.drag-over{
+
+    border:2px dashed #8b5cf6;
+
+    background:rgba(139,92,246,.12);
+
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty{
+
+    height:250px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    border:2px dashed rgba(255,255,255,.08);
+
+    border-radius:15px;
+
+    font-size:15px;
+
+}
+
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+}
